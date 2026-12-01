@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Filtrsoft | Used tech, priced against real sales</title>
+  <meta name="description" content="Explore Yishai Gershon’s used-tech valuation project through an archived graphics card example. See the matching sales, compare an asking price, and decide what to ask the seller.">
+  <meta name="theme-color" content="#090c11">
+  <link rel="icon" href="./assets/filtrsoft.svg">
+  <link rel="stylesheet" href="./screen.css">
+  <script defer src="./example.js"></script>
+</head>
+<body>
+  <a class="skip" href="#example">Skip to example</a>
+  <header><nav class="wrap" aria-label="Main"><a class="brand" href="./"><img src="./assets/filtrsoft.svg" alt="" width="30" height="30">filtrsoft</a><a href="#about">About the project</a></nav></header>
+  <main>
+    <section class="hero">
+      <picture><source media="(max-width: 700px)" srcset="./assets/gpu.webp"><img src="./assets/gpu-wide.webp" alt="" width="1920" height="1080"></picture>
+      <div class="wrap intro">
+        <span class="eyebrow">Greater Boston · Project demo</span>
+        <h1>Know what it’s worth before you drive.</h1>
+        <p>Filtrsoft checks a used tech listing against what the same hardware sold for and flags the questions worth asking before pickup.</p>
+        <a class="button" href="#example">Explore a listing <span aria-hidden="true">↓</span></a>
+      </div>
+    </section>
+    <section class="wrap section" id="example" aria-labelledby="listing-title">
+      <div class="eyebrow">Example listing · Graphics card</div>
+      <h2 id="listing-title">GeForce RTX 3080 10GB</h2>
+      <p class="lead">A seller asks <strong>$210</strong> and mentions the fans get loud at startup. Here’s how the price and the condition lead to a decision.</p>
+      <div class="grid">
+        <article class="report">
+          <h3>Price evidence</h3>
+          <dl><div><dt>Matching archived sales</dt><dd>47</dd></div><div><dt>Median eBay sold price</dt><dd>$350</dd></div><div><dt>Estimated local value</dt><dd>$303</dd></div></dl>
+          <details><summary>How Filtrsoft got these numbers</summary>
+            <p>The archive contains 205 sales mentioning an RTX 3080. Only 47 matched the working 10GB card. The sample excludes Ti and 12GB versions, whole computers, and listings with an unclear memory size.</p>
+            <p>The example uses a 13.5% adjustment to the $350 median to estimate local value. It reflects the 2026 archive and that assumption, rather than today’s market.</p>
+            <video controls playsinline preload="none" poster="./assets/price-evidence.webp" aria-label="Silent animation of the matching sales and price calculation described above" width="1600" height="1000" src="./assets/price-evidence.mp4"></video>
+          </details>
+        </article>
+        <article class="report">
+          <h3>Try an asking price</h3>
+          <label for="asking">Seller’s asking price in dollars</label>
+          <input id="asking" type="range" min="100" max="450" step="5" value="210" disabled>
+          <div class="range-ends" aria-hidden="true"><span>$100</span><span>$450</span></div>
+          <dl><div><dt>Asking price</dt><dd id="ask">$210</dd></div><div><dt>Local value minus ask</dt><dd id="difference">+$93</dd></div></dl>
+          <p class="note">Before travel, repairs, and your time. The listing is illustrative.</p>
+        </article>
+      </div>
+      <aside class="call"><div><span class="eyebrow">Original call at $210</span><h3>Verify first</h3></div><p>The price leaves room, but a noisy fan could mean a repair. Ask for a video of the card running a game so you can hear whether the noise continues under load.</p></aside>
+    </section>
+    <section class="wrap about" id="about"><h2>About Filtrsoft</h2><div><p>I built Filtrsoft while buying and selling used hardware around Boston. Two listings can both say “RTX 3080” and still be different cards. Even an exact match can be a bad buy if a fan is failing.</p><p>The engine combines marketplace listings, completed sales, and item-specific checks. When a missing detail would change the decision, it says what to verify. This public demo uses an archived example you can explore without an account.</p><a href="https://yishaigershon.vercel.app/">Yishai Gershon’s portfolio <span aria-hidden="true">↗</span></a></div></section>
+  </main>
+</body>
+</html>
